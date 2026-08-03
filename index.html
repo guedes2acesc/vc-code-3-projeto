@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Segura - Guia de Acessibilidade e Segurança Digital</title>
+  <style>
+    /* ======================================================
+       VARIÁVEIS GERAIS (:root) EM PORTUGUÊS BR
+       ====================================================== */
+    :root {
+      /* Cores Principais */
+      --cor-fundo-pagina: #F4F6F9;
+      --cor-texto-principal: #111111;
+      --cor-primaria: #003366;
+      --cor-secundaria: #002244;
+      --cor-item-menu: #004488;
+      --cor-destaque: #FFCC00;
+      --cor-fundo-cartao: #FFFFFF;
+
+      /* Cores de Alerta e Ações */
+      --cor-emergencia: #D32F2F;
+      --cor-emergencia-foco: #9A0007;
+      --cor-sucesso: #2E7D32;
+      --cor-sucesso-foco: #1B5E20;
+      --cor-alerta-fundo: #FFF8E1;
+      --cor-alerta-texto: #5D4037;
+      --cor-alerta-borda: #FFB300;
+
+      /* Tipografia e Tamanhos */
+      --fonte-principal: Arial, Helvetica, sans-serif;
+      --tamanho-fonte-base: 22px;
+      --tamanho-titulo-principal: 38px;
+      --tamanho-subtitulo: 30px;
+      --tamanho-titulo-cartao: 24px;
+
+      /* Espaçamento e Bordas */
+      --largura-maxima: 900px;
+      --raio-borda: 12px;
+      --espacamento-padrao: 20px;
+    }
+
+    /* Modificadores de Acessibilidade ativados por Checkbox */
+    #controle-fonte-grande:checked ~ * {
+      --tamanho-fonte-base: 26px;
+      --tamanho-titulo-principal: 44px;
+      --tamanho-subtitulo: 34px;
+      --tamanho-titulo-cartao: 28px;
+    }
+
+    #controle-alto-contraste:checked ~ * {
+      --cor-fundo-pagina: #000000;
+      --cor-texto-principal: #FFFFFF;
+      --cor-primaria: #000000;
+      --cor-secundaria: #111111;
+      --cor-item-menu: #222222;
+      --cor-fundo-cartao: #121212;
+      --cor-destaque: #FFFF00;
+      --cor-alerta-fundo: #222000;
+      --cor-alerta-texto: #FFFF80;
+      --cor-alerta-borda: #FFFF00;
+    }
+
+    /* ======================================================
+       ESTILOS BASE E RESET
+       ====================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--fonte-principal);
+      font-size: var(--tamanho-fonte-base);
+      line-height: 1.6;
+      color: var(--cor-texto-principal);
+      background-color: var(--cor-fundo-pagina);
+      padding-bottom: 60px;
+    }
+
+    /* Esconde os checkboxes de controle */
+    .checkbox-invisivel {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ======================================================
+       BARRA DE ACESSIBILIDADE FIXA NO TOPO
+       ====================================================== */
+    .barra-acessibilidade {
+      background-color: var(--cor-secundaria);
+      color: #FFFFFF;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--cor-destaque);
+    }
+
+    .rotulo-opcao-acessibilidade {
+      background-color: var(--cor-item-menu);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: var(--raio-borda);
+      border: 2px solid #FFFFFF;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .rotulo-opcao-acessibilidade:hover,
+    .rotulo-opcao-acessibilidade:focus-within {
+      background-color: var(--cor-destaque);
+      color: #000000;
+    }
+
+    /* ======================================================
+       INÍCIO: BANNER E BOTÃO DE AJUDA
+       ====================================================== */
+    .banner-principal {
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+      padding: 40px var(--espacamento-padrao);
+      text-align: center;
+      border-bottom: 6px solid var(--cor-destaque);
+    }
+
+    .conteudo-banner {
+      max-width: var(--largura-maxima);
+      margin: 0 auto;
+    }
+
+    .banner-principal h1 {
+      font-size: var(--tamanho-titulo-principal);
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .banner-principal p {
+      font-size: var(--tamanho-fonte-base);
+      margin-bottom: 25px;
+    }
+
+    .botao-banner {
+      display: inline-block;
+      background-color: var(--cor-emergencia);
+      color: #FFFFFF;
+      font-size: var(--tamanho-fonte-base);
+      font-weight: bold;
+      padding: 18px 30px;
+      text-decoration: none;
+      border-radius: var(--raio-borda);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .botao-banner:hover, 
+    .botao-banner:focus {
+      background-color: var(--cor-emergencia-foco);
+      outline: 4px solid var(--cor-destaque);
+    }
+
+    /* ======================================================
+       MENU DE NAVEGAÇÃO PRINCIPAL
+       ====================================================== */
+    .menu-navegacao {
+      background-color: var(--cor-secundaria);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--cor-destaque);
+    }
+
+    .item-navegacao {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: calc(var(--tamanho-fonte-base) * 0.9);
+      font-weight: bold;
+      padding: 12px 18px;
+      margin: 5px;
+      background-color: var(--cor-item-menu);
+      border-radius: var(--raio-borda);
+      border: 2px solid #FFFFFF;
+      text-align: center;
+    }
+
+    .item-navegacao:hover, 
+    .item-navegacao:focus {
+      background-color: var(--cor-destaque);
+      color: #000000;
+      outline: 3px solid #FFFFFF;
+    }
+
+    /* ======================================================
+       ESTRUTURA DAS SEÇÕES E CARTÕES
+       ====================================================== */
+    .conteudo-principal {
+      max-width: var(--largura-maxima);
+      margin: 30px auto;
+      padding: 0 var(--espacamento-padrao);
+    }
+
+    .secao-conteudo {
+      margin-bottom: 50px;
+      scroll-margin-top: 90px;
+    }
+
+    .secao-conteudo h2 {
+      font-size: var(--tamanho-subtitulo);
+      color: var(--cor-primaria);
+      border-bottom: 4px solid var(--cor-destaque);
+      padding-bottom: 10px;
+      margin-bottom: 25px;
+    }
+
+    #controle-alto-contraste:checked ~ * .secao-conteudo h2 {
+      color: var(--cor-destaque);
+    }
+
+    .cartao-informativo {
+      background-color: var(--cor-fundo-cartao);
+      border: 3px solid var(--cor-primaria);
+      border-radius: var(--raio-borda);
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #controle-alto-contraste:checked ~ * .cartao-informativo {
+      border-color: var(--cor-destaque);
+    }
+
+    .cartao-informativo h3 {
+      font-size: var(--tamanho-titulo-cartao);
+      color: var(--cor-primaria);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #controle-alto-contraste:checked ~ * .cartao-informativo h3 {
+      color: var(--cor-destaque);
+    }
+
+    .cartao-informativo p {
+      margin-bottom: 10px;
+    }
+
+    .cartao-destaque {
+      border-color: var(--cor-emergencia);
+      background-color: var(--cor-fundo-cartao);
+    }
+
+    /* ======================================================
+       ALERTAS E BOTÕES DE AÇÃO
+       ====================================================== */
+    .caixa-alerta {
+      background-color: var(--cor-alerta-fundo);
+      color: var(--cor-alerta-texto);
+      border-left: 8px solid var(--cor-alerta-borda);
+      padding: 18px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .botao {
+      display: block;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+      font-size: var(--tamanho-fonte-base);
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: var(--raio-borda);
+      margin-top: 15px;
+      border: 3px solid transparent;
+    }
+
+    .botao-emergencia {
+      background-color: var(--cor-emergencia);
+      color: #FFFFFF;
+      border-color: var(--cor-emergencia-foco);
+    }
+
+    .botao-secundario {
+      background-color: var(--cor-sucesso);
+      color: #FFFFFF;
+      border-color: var(--cor-sucesso-foco);
+    }
+
+    .botao:hover, 
+    .botao:focus {
+      outline: 4px solid var(--cor-destaque);
+    }
+
+    .lista-acessivel {
+      margin-left: 25px;
+      margin-bottom: 15px;
+    }
+
+    .lista-acessivel li {
+      margin-bottom: 10px;
+    }
+
+    /* ======================================================
+       RODAPÉ
+       ====================================================== */
+    .rodape-principal {
+      text-align: center;
+      padding: 25px var(--espacamento-padrao);
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+      font-size: calc(var(--tamanho-fonte-base) * 0.85);
+      margin-top: 40px;
+      border-top: 4px solid var(--cor-destaque);
+    }
+
+    /* Responsividade para Telas Menores */
+    @media (max-width: 600px) {
+      .barra-acessibilidade {
+        flex-direction: column;
+      }
+      .menu-navegacao {
+        flex-direction: column;
+      }
+      .item-navegacao {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONTROLES DE ACESSIBILIDADE VIA CSS -->
+  <input type="checkbox" id="controle-fonte-grande" class="checkbox-invisivel">
+  <input type="checkbox" id="controle-alto-contraste" class="checkbox-invisivel">
+
+  <!-- BARRA DE FERRAMENTAS DE ACESSIBILIDADE -->
+  <aside class="barra-acessibilidade" aria-label="Ajustes de acessibilidade">
+    <label for="controle-fonte-grande" class="rotulo-opcao-acessibilidade">
+      <span>🔍</span> Aumentar Letra
+    </label>
+    <label for="controle-alto-contraste" class="rotulo-opcao-acessibilidade">
+      <span>🎨</span> Alto Contraste
+    </label>
+  </aside>
+
+  <!-- SEÇÃO INICIAL: BANNER E BOTÃO DE AJUDA -->
+  <header class="banner-principal">
+    <div class="conteudo-banner">
+      <h1>Conecta Segura</h1>
+      <p>Guia prático para navegar na internet com tranquilidade, clareza e total segurança.</p>
+      <a href="#ajuda" class="botao-banner">🚨 Preciso de Ajuda Agora</a>
+    </div>
+  </header>
+
+  <!-- MENU DE NAVEGAÇÃO PRINCIPAL -->
+  <nav class="menu-navegacao" aria-label="Navegação do site">
+    <a href="#conselhos" class="item-navegacao">💡 Conselhos Importantes</a>
+    <a href="#direitos" class="item-navegacao">⚖️ Seus Direitos</a>
+    <a href="#fraudes" class="item-navegacao">🔍 Como Identificar Fraudes</a>
+    <a href="#ajuda" class="item-navegacao">🚨 Pedir Ajuda</a>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL DIVIDIDO EM SEÇÕES -->
+  <main class="conteudo-principal">
+
+    <!-- SEÇÃO 1: CONSELHOS IMPORTANTES SOBRE SEGURANÇA DIGITAL -->
+    <section id="conselhos" class="secao-conteudo">
+      <h2>💡 Conselhos Importantes sobre Segurança Digital</h2>
+      
+      <article class="cartao-informativo">
+        <h3>🔑 Como criar e proteger suas senhas</h3>
+        <p>Evite usar datas de aniversário, nomes de familiares ou sequências fáceis como "123456".</p>
+        <p><strong>Dica de Ouro:</strong> Crie uma frase curta e fácil de lembrar. Por exemplo: <em>"MeuGatoTomeuLeite2026!"</em></p>
+      </article>
+
+      <article class="cartao-informativo">
+        <h3>🔒 Códigos recebidos no seu celular</h3>
+        <p>Se você receber um código por mensagem (SMS ou WhatsApp), <strong>nunca passe para ninguém</strong> por telefone ou mensagem.</p>
+        <div class="caixa-alerta">
+          🛑 Atenção: Funcionários de bancos ou lojas nunca pedem códigos de verificação.
+        </div>
+      </article>
+
+      <article class="cartao-informativo">
+        <h3>📶 Cuidados com Redes Wi-Fi Públicas</h3>
+        <p>Evite abrir aplicativos de banco ou fazer compras quando estiver usando a internet gratuita de praças, ônibus ou locais públicos.</p>
+      </article>
+    </section>
+
+    <!-- SEÇÃO 2: DIREITOS NA INTERNET -->
+    <section id="direitos" class="secao-conteudo">
+      <h2>⚖️ Seus Direitos na Internet</h2>
+      
+      <article class="cartao-informativo">
+        <h3>🛡️ Proteção do seu CPF e Dados Pessoais</h3>
+        <p>Você tem o direito de saber o motivo de uma loja ou site pedir seu CPF, endereço ou telefone antes de fornecer as informações.</p>
+        <ul class="lista-acessivel">
+          <li>Ninguém pode obrigar você a fornecer seus dados sem explicação prévia.</li>
+          <li>Você pode solicitar a remoção dos seus dados de cadastros antigos.</li>
+        </ul>
+      </article>
+
+      <article class="cartao-informativo">
+        <h3>🛒 Direito de Arrependimento de Compras</h3>
+        <p>Comprou algum produto pela internet e não gostou? Você tem até <strong>7 dias</strong> após a entrega para cancelar a compra e receber todo o seu dinheiro de volta sem justificativa.</p>
+      </article>
+    </section>
+
+    <!-- SEÇÃO 3: COMO IDENTIFICAR FRAUDES -->
+    <section id="fraudes" class="secao-conteudo">
+      <h2>🔍 Como Identificar Fraudes e Golpes</h2>
+      
+      <article class="cartao-informativo">
+        <h3>📱 Golpe da Mensagem do Parente</h3>
+        <p>Alguém envia uma mensagem dizendo ser seu filho, neto ou parente, afirma que mudou de número de telefone e pede dinheiro emprestado com urgência.</p>
+        <div class="caixa-alerta">
+          🛑 O QUE FAZER: Não envie dinheiro. Desligue a mensagem e ligue para o número antigo do seu familiar para conferir se é verdade.
+        </div>
+      </article>
+
+      <article class="cartao-informativo">
+        <h3>🏦 Ligação Falsa do Banco</h3>
+        <p>O golpista liga dizendo que sua conta foi invadida e que você precisa fazer uma transferência para "proteger" o saldo.</p>
+        <div class="caixa-alerta">
+          🛑 O QUE FAZER: Desligue o telefone imediatamente. O banco nunca liga pedindo para você transferir dinheiro para outra conta.
+        </div>
+      </article>
+
+      <article class="cartao-informativo">
+        <h3>⚠️ Links Suspeitos com Urgência</h3>
+        <p>Mensagens com frases alarmantes como <em>"Seu CPF está bloqueado! Clique aqui agora para regularizar"</em> são quase sempre falsas. Não clique em links desconhecidos.</p>
+      </article>
+    </section>
+
+    <!-- SEÇÃO 4: AJUDA RÁPIDA E EMERGÊNCIA -->
+    <section id="ajuda" class="secao-conteudo">
+      <h2>🚨 Pedir Ajuda e Emergência</h2>
+      <article class="cartao-informativo cartao-destaque">
+        <h3>Precisa de auxílio imediato?</h3>
+        <p>Se você suspeita que caiu em um golpe ou está com dúvidas sobre uma mensagem recebida, acione um dos canais abaixo para pedir suporte imediato:</p>
+        
+        <a href="tel:190" class="botao botao-emergencia">📞 Ligar para a Polícia (190)</a>
+        <a href="tel:181" class="botao botao-secundario">📞 Ligue para o Disk Denúncia (181)</a>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ PRINCIPAL -->
+  <footer class="rodape-principal">
+    <p><strong>Conecta Segura</strong> - Projeto desenvolvido com foco em Acessibilidade, Segurança Digital e Respeito à Terceira Idade.</p>
+  </footer>
+
+</body>
+</html>
